@@ -1,4 +1,3 @@
-HI MY Name is Soumya Sarkar
 
 ## Live Demo
 

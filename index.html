@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Challenge</title>
+    <style>
+    body {
+        font-family: "Comic Sans MS", cursive;
+        text-align: center;
+        background-color: #ffe4ec;
+        color: #6b2d4a;
+        margin: 0;
+    }
+
+    .header, .footer {
+        background-color: #ff8fb8;
+        color: white;
+        padding: 10px;
+    }
+
+    .box {
+        background-color: white;
+        max-width: 400px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 3px dashed #ff8fb8;
+        border-radius: 25px;
+    }
+
+    h2 { color: #d6336c; }
+
+    input {
+        width: 100px;
+        padding: 8px;
+        border: 2px solid #ff8fb8;
+        border-radius: 20px;
+    }
+
+    button {
+        padding: 8px 15px;
+        background-color: #d6336c;
+        color: white;
+        border: none;
+        border-radius: 20px;
+    }
+
+    .cartoon {
+        font-size: 60px;
+        animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+        from { margin-top: 0px; margin-bottom: 15px; }
+        to { margin-top: 15px; margin-bottom: 0px; }
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>Number Guessing Challenge</h1>
+        <p>A Group Mini Project</p>
+    </div>
+
+    <div class="box">
+        <h2>How to Play</h2>
+        <p>Guess the secret number between 1 and 100.</p>
+        <p>Use the hints to find it in as few attempts as possible.</p>
+    </div>
+
+    <div class="box">
+        <div class="cartoon">🤖</div>
+        <h2>Play the Game</h2>
+        <input type="number" id="guess">
+        <button onclick="check()">Check</button>
+        <button onclick="location.reload()">New Game</button>
+        <h3 id="message"></h3>
+        <p>Attempts: <b id="count">0</b></p>
+    </div>
+
+    <div class="footer">
+        <p>Made by 
+            samriddhi,soumya,chirag
+         </p>
+    </div>
+
+    <script>
+        var secret = Math.floor(Math.random() * 100) + 1;
+        var attempts = 0;
+
+        function check() {
+            var guess = Number(document.getElementById("guess").value);
+            var message = document.getElementById("message");
+
+            if (guess < 1 || guess > 100) {
+                message.innerHTML = "Enter a number from 1 to 100";
+                return;
+            }
+
+            attempts = attempts + 1;
+            document.getElementById("count").innerHTML = attempts;
+
+            if (guess == secret) {
+                message.innerHTML = "🎉 Correct! You win!";
+            } else if (guess > secret) {
+                message.innerHTML = "Too high, try again";
+            } else {
+                message.innerHTML = "Too low, try again";
+            }
+        }
+    </script>
+</body>
+</html>
